@@ -53,7 +53,7 @@ static int itoa(unsigned n, char *buf, unsigned base, int fill)
 #endif
 
 
-void debug_printf(char * fmt, ...)
+void debug_printf(const char * fmt, ...)
 {
   int intArg;
   unsigned int uintArg;
