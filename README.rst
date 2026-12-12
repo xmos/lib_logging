@@ -5,7 +5,7 @@ lib_logging: Debug Printing
 ###########################
 
 :vendor: XMOS
-:version: 3.5.0
+:version: 3.6.0
 :scope: General Use
 :description: Debug Print Library
 :category: General Purpose
