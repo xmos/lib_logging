@@ -99,8 +99,8 @@ pipeline {
                                 runPytest()
                               }
                               withTools(params.TOOLS_VERSION_VX) {
+                                // Build only: Pyxsim simulations hang on bob (xmos/test_support#83).
                                 xcoreBuild(archiveBins: false)
-                                runPytest()
                               }
                               withTools(params.TOOLS_VERSION_VX_XCC) {
                                 xcoreBuild(archiveBins: false, cmakeOpts: '-DAPP_HW_TARGET=XK-EVK-XU416')
