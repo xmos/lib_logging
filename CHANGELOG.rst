@@ -8,6 +8,7 @@ lib_logging change log
     ``debug_conf.h`` remains supported.
   * FIXED: Warning when passing a string literal to ``debug_printf()`` from C++.
     The format string parameter is now ``const``.
+  * CHANGED: Tests run through Pyxsim from test_support.
 
 3.5.0
 -----
