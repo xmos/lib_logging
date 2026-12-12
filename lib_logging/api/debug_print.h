@@ -75,7 +75,7 @@ enabled/disabled per debug unit.
 #if defined(__cplusplus)
 extern "C" {
 #endif
-void debug_printf(char fmt[], ...);
+void debug_printf(const char fmt[], ...);
 #if defined(__cplusplus)
 }
 #endif
