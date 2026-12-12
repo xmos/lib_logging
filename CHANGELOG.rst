@@ -1,13 +1,13 @@
 lib_logging change log
 ======================
 
-UNRELEASED
-----------
+3.6.0
+-----
 
   * ADDED: Optional ``logging_conf.h`` application configuration header.
     ``debug_conf.h`` remains supported.
-  * FIXED: Warning when passing a string literal to ``debug_printf()`` from
-    C++. The format string parameter is now ``const``.
+  * FIXED: Warning when passing a string literal to ``debug_printf()`` from C++.
+    The format string parameter is now ``const``.
 
 3.5.0
 -----
