@@ -1,20 +1,33 @@
 # Copyright 2015-2026 XMOS LIMITED.
 # This Software is subject to the terms of the XMOS Public Licence: Version 1.
 
-import subprocess
 from pathlib import Path
 
-test_path = Path(__file__).parent
-bin_path = test_path / "debug_printf_test/bin/debug_printf_test.xe"
-expect_path = test_path / "test.expect"
-out_path = test_path / "test.out"
+import pytest
 
-assert bin_path.exists(), f"Test binary not found at {bin_path}"
-assert expect_path.exists(), f"Expect file not found at {expect_path}"
+import Pyxsim
+from Pyxsim.testers import AssertiveComparisonTester
 
-def test_lib_logging():
-    cmd_xsim = ["xsim", str(bin_path)]
-    ret = subprocess.run(cmd_xsim, capture_output=True, text=True)
-    expected_text = expect_path.read_text()
-    out_path.write_bytes(ret.stdout.encode())
-    assert ret.stdout == expected_text
+TESTS_DIR = Path(__file__).parent
+
+APPS = ["debug_printf_test", "debug_printf_conf_test", "debug_printf_cpp_test"]
+
+# XC sources are built only for XS (CMake option LOGGING_BUILD_XC_TESTS), so the
+# XC test runs when its application has been built.
+XC_APP = "debug_printf_xc_test"
+
+
+def xe_path(app):
+    return TESTS_DIR / app / "bin" / f"{app}.xe"
+
+
+@pytest.mark.parametrize("app", APPS + ([XC_APP] if xe_path(XC_APP).exists() else []))
+def test_debug_printf(app, capfd):
+    """Run a built test application in xsim and compare its output with <app>.expect."""
+    xe = xe_path(app)
+    assert xe.exists(), f"{xe} has not been built"
+
+    tester = AssertiveComparisonTester(
+        str(TESTS_DIR / f"{app}.expect"), regexp=False, ordered=True
+    )
+    assert Pyxsim.run(xe, tester, capfd=capfd)
