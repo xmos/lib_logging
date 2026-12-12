@@ -14,6 +14,10 @@ enabled/disabled per debug unit.
 
 **/
 
+#ifdef __logging_conf_h_exists__
+#include "logging_conf.h"
+#endif
+
 #ifdef __debug_conf_h_exists__
 #include "debug_conf.h"
 #endif
@@ -66,7 +70,7 @@ enabled/disabled per debug unit.
  *   Whether the function does any output can be controlled via
  *   defines such as ``DEBUG_PRINT_ENABLE`` or
  *   ``DEBUG_PRINT_ENABLE_[debug unit name]``
- *   in the application's ``debug_conf.h``
+ *   in the application's ``logging_conf.h`` (or ``debug_conf.h``)
  */
 #if defined(__cplusplus)
 extern "C" {

@@ -1,6 +1,12 @@
 lib_logging change log
 ======================
 
+UNRELEASED
+----------
+
+  * ADDED: Optional ``logging_conf.h`` application configuration header.
+    ``debug_conf.h`` remains supported.
+
 3.5.0
 -----
 

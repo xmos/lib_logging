@@ -6,6 +6,7 @@ project(tests)
 option(LOGGING_BUILD_XC_TESTS "Build XS-only XC compatibility tests" OFF)
 
 add_subdirectory(debug_printf_test)
+add_subdirectory(debug_printf_conf_test)
 
 if(LOGGING_BUILD_XC_TESTS)
   add_subdirectory(debug_printf_xc_test)
