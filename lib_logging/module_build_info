@@ -5,7 +5,7 @@ DEPENDENT_MODULES =
 MODULE_XCC_FLAGS = $(XCC_FLAGS) \
                    -Os
 
-OPTIONAL_HEADERS += debug_conf.h
+OPTIONAL_HEADERS += logging_conf.h debug_conf.h
 
 EXPORT_INCLUDE_DIRS = api
 

@@ -74,6 +74,18 @@ DEBUG_PRINT_DISABLE_[debug unit]
   debug unit. If set to 1, this will override the default set by
   ``DEBUG_PRINT_ENABLE``.
 
+Instead of passing these defines on the command line, an application can put
+them in an optional header named ``logging_conf.h``, placed in an application
+include directory. For example:
+
+.. code-block:: c
+
+  #define DEBUG_PRINT_ENABLE_ETHERNET_MODULE 1
+
+The build system detects the header and ``debug_print.h`` includes it. The
+older name ``debug_conf.h`` is still accepted; if both headers are present,
+both are included.
+
 
 *******
 Example
